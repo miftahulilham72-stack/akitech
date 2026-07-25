@@ -44,6 +44,25 @@ Route::get('/absen', [AbsensiController::class, 'index'])
     ->middleware('auth:siswa')
     ->name('absen.index');
 
+Route::post('/absen/proses', [AbsensiController::class, 'prosesAbsen'])
+    ->middleware('auth:siswa')
+    ->name('absen.proses');
+
+// API untuk guru (cek status sesi)
+Route::get('/api/status-sesi', [AbsensiController::class, 'statusSesi'])
+    ->middleware('auth:guru')
+    ->name('api.status-sesi');
+
+// API untuk guru (toggle sesi)
+Route::post('/api/toggle-sesi', [AbsensiController::class, 'toggleSesi'])
+    ->middleware('auth:guru')
+    ->name('api.toggle-sesi');
+
+// API untuk guru (cek siswa yang sudah absen)
+Route::get('/api/siswa-absen', [AbsensiController::class, 'getSiswaAbsen'])
+    ->middleware('auth:guru')
+    ->name('api.siswa-absen');
+
 // ============================================
 // TUGAS
 // ============================================

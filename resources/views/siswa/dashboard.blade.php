@@ -14,6 +14,17 @@
     </div>
 </div>
 
+<!-- TOMBOL ABSEN -->
+<div class="row mb-4">
+    <div class="col-12">
+        <a href="{{ route('absen.index') }}" class="btn btn-success btn-lg w-100 py-3">
+            <i class="fas fa-fingerprint fa-2x me-3"></i> 
+            <span class="fs-4">Absen Sekarang</span>
+        </a>
+    </div>
+</div>
+
+<!-- STATISTIK -->
 <div class="row mb-4">
     <div class="col-md-4">
         <div class="card text-white bg-primary">
@@ -44,6 +55,7 @@
     </div>
 </div>
 
+<!-- PROGRESS KEHADIRAN -->
 <div class="row">
     <div class="col-md-8">
         <div class="card">
