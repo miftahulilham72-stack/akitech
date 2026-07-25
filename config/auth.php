@@ -1,7 +1,5 @@
 <?php
 
-use App\Models\User;
-
 return [
 
     /*
@@ -42,6 +40,18 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        // GUARD UNTUK SISWA
+        'siswa' => [
+            'driver' => 'session',
+            'provider' => 'siswa',
+        ],
+
+        // GUARD UNTUK GURU
+        'guru' => [
+            'driver' => 'session',
+            'provider' => 'guru',
+        ],
     ],
 
     /*
@@ -64,7 +74,19 @@ return [
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', User::class),
+            'model' => env('AUTH_MODEL', App\Models\User::class),
+        ],
+
+        // PROVIDER UNTUK SISWA
+        'siswa' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Siswa::class,
+        ],
+
+        // PROVIDER UNTUK GURU
+        'guru' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\GuruPembina::class,
         ],
 
         // 'users' => [
@@ -99,6 +121,22 @@ return [
             'expire' => 60,
             'throttle' => 60,
         ],
+
+        // PASSWORD RESET UNTUK SISWA (Opsional, bisa ditambahkan nanti)
+        'siswa' => [
+            'provider' => 'siswa',
+            'table' => 'password_reset_tokens_siswa',
+            'expire' => 60,
+            'throttle' => 60,
+        ],
+
+        // PASSWORD RESET UNTUK GURU (Opsional, bisa ditambahkan nanti)
+        'guru' => [
+            'provider' => 'guru',
+            'table' => 'password_reset_tokens_guru',
+            'expire' => 60,
+            'throttle' => 60,
+        ],
     ],
 
     /*
@@ -106,7 +144,7 @@ return [
     | Password Confirmation Timeout
     |--------------------------------------------------------------------------
     |
-    | Here you may define the number of seconds before a password confirmation
+    | Here you may define the amount of seconds before a password confirmation
     | window expires and users are asked to re-enter their password via the
     | confirmation screen. By default, the timeout lasts for three hours.
     |
