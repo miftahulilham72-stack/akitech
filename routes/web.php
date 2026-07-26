@@ -24,14 +24,20 @@ Route::get('/guru/logout', [AuthController::class, 'logoutGuru'])->name('guru.lo
 Route::get('/siswa/logout', [AuthController::class, 'logoutSiswa'])->name('siswa.logout');
 
 // ============================================
-// DASHBOARD GURU (Butuh login sebagai guru)
+// GOOGLE LOGIN
+// ============================================
+Route::get('/auth/google', [AuthController::class, 'redirectToGoogle'])->name('google.login');
+Route::get('/auth/google/callback', [AuthController::class, 'handleGoogleCallback'])->name('google.callback');
+
+// ============================================
+// DASHBOARD GURU
 // ============================================
 Route::get('/guru/dashboard', [GuruController::class, 'dashboard'])
     ->middleware('auth:guru')
     ->name('guru.dashboard');
 
 // ============================================
-// DASHBOARD SISWA (Butuh login sebagai siswa)
+// DASHBOARD SISWA
 // ============================================
 Route::get('/siswa/dashboard', [SiswaController::class, 'dashboard'])
     ->middleware('auth:siswa')
@@ -48,27 +54,56 @@ Route::post('/absen/proses', [AbsensiController::class, 'prosesAbsen'])
     ->middleware('auth:siswa')
     ->name('absen.proses');
 
-// API untuk guru (cek status sesi)
+// API untuk guru
 Route::get('/api/status-sesi', [AbsensiController::class, 'statusSesi'])
     ->middleware('auth:guru')
     ->name('api.status-sesi');
 
-// API untuk guru (toggle sesi)
 Route::post('/api/toggle-sesi', [AbsensiController::class, 'toggleSesi'])
     ->middleware('auth:guru')
     ->name('api.toggle-sesi');
 
-// API untuk guru (cek siswa yang sudah absen)
 Route::get('/api/siswa-absen', [AbsensiController::class, 'getSiswaAbsen'])
     ->middleware('auth:guru')
     ->name('api.siswa-absen');
 
 // ============================================
-// TUGAS
+// TUGAS - GURU
 // ============================================
-Route::get('/tugas', [TugasController::class, 'index'])
+Route::get('/guru/tugas', [TugasController::class, 'indexGuru'])
+    ->middleware('auth:guru')
+    ->name('guru.tugas');
+
+Route::post('/guru/tugas/store', [TugasController::class, 'storeTugas'])
+    ->middleware('auth:guru')
+    ->name('guru.tugas.store');
+
+Route::get('/guru/tugas/{id}', [TugasController::class, 'detailTugas'])
+    ->middleware('auth:guru')
+    ->name('guru.tugas.detail');
+
+Route::post('/guru/tugas/nilai/{id}', [TugasController::class, 'nilaiTugas'])
+    ->middleware('auth:guru')
+    ->name('guru.tugas.nilai');
+
+Route::get('/guru/tugas/download/{id}', [TugasController::class, 'downloadFile'])
+    ->middleware('auth:guru')
+    ->name('guru.tugas.download');
+
+// ============================================
+// TUGAS - SISWA
+// ============================================
+Route::get('/siswa/tugas', [TugasController::class, 'indexSiswa'])
     ->middleware('auth:siswa')
-    ->name('tugas.index');
+    ->name('siswa.tugas');
+
+Route::post('/siswa/tugas/upload/{id}', [TugasController::class, 'uploadTugas'])
+    ->middleware('auth:siswa')
+    ->name('siswa.tugas.upload');
+
+Route::get('/siswa/tugas/download/{id}', [TugasController::class, 'downloadTugasSiswa'])
+    ->middleware('auth:siswa')
+    ->name('siswa.tugas.download');
 
 // ============================================
 // IMPORT SISWA
@@ -76,3 +111,7 @@ Route::get('/tugas', [TugasController::class, 'index'])
 Route::get('/import-siswa', [ImportSiswaController::class, 'index'])
     ->middleware('auth:guru')
     ->name('import.index');
+
+Route::post('/import-siswa', [ImportSiswaController::class, 'import'])
+    ->middleware('auth:guru')
+    ->name('import.proses');

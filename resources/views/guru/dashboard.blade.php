@@ -3,240 +3,278 @@
 @section('title', 'Dashboard Guru - AKITECH')
 
 @section('content')
-<div class="row">
-    <div class="col-12">
-        <h2>
+<!-- Header -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold text-dark">
             <i class="fas fa-chalkboard-teacher text-success me-2"></i>
             Dashboard Guru
         </h2>
-        <p class="text-muted">Selamat datang, {{ Auth::guard('guru')->user()->nama_lengkap }}!</p>
-        <hr>
+        <p class="text-muted">
+            Selamat datang kembali, <span class="fw-semibold text-dark">{{ Auth::guard('guru')->user()->nama_lengkap }}</span>!
+        </p>
+    </div>
+    <div>
+        <span class="badge bg-success-soft text-success px-3 py-2 rounded-pill">
+            <i class="fas fa-circle me-1" style="font-size: 8px;"></i> Online
+        </span>
+    </div>
+</div>
+
+<!-- Tombol Aksi Cepat -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <a href="{{ route('guru.tugas') }}" class="btn btn-primary w-100 py-3 rounded-4 shadow-sm hover-scale">
+            <i class="fas fa-tasks me-2"></i> Kelola Tugas
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a href="{{ route('import.index') }}" class="btn btn-info w-100 py-3 rounded-4 shadow-sm hover-scale text-white">
+            <i class="fas fa-file-import me-2"></i> Import Siswa
+        </a>
+    </div>
+    <div class="col-md-4">
+        <button class="btn btn-success w-100 py-3 rounded-4 shadow-sm hover-scale" id="btnMulaiAbsenHeader">
+            <i class="fas fa-play me-2"></i> Mulai Absen
+        </button>
     </div>
 </div>
 
 <!-- Statistik Card -->
-<div class="row mb-4">
+<div class="row g-4 mb-4">
     <div class="col-md-3">
-        <div class="card text-white bg-primary">
-            <div class="card-body">
-                <h5 class="card-title">Total Siswa</h5>
-                <h2 class="mb-0">{{ \App\Models\Siswa::count() }}</h2>
-                <small>Terdaftar di AKITECH</small>
+        <div class="card card-shadow hover-scale">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="stat-icon bg-primary bg-opacity-10 text-primary">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div>
+                    <h2 class="fw-bold mb-0">{{ \App\Models\Siswa::count() }}</h2>
+                    <small class="text-muted">Total Siswa</small>
+                </div>
             </div>
         </div>
     </div>
     <div class="col-md-3">
-        <div class="card text-white bg-success">
-            <div class="card-body">
-                <h5 class="card-title">Hadir Hari Ini</h5>
-                <h2 class="mb-0" id="hadirHariIni">0</h2>
-                <small>Dari total siswa</small>
+        <div class="card card-shadow hover-scale">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="stat-icon bg-success bg-opacity-10 text-success">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div>
+                    <h2 class="fw-bold mb-0" id="hadirHariIni">0</h2>
+                    <small class="text-muted">Hadir Hari Ini</small>
+                </div>
             </div>
         </div>
     </div>
     <div class="col-md-3">
-        <div class="card text-white bg-warning">
-            <div class="card-body">
-                <h5 class="card-title">Belum Absen</h5>
-                <h2 class="mb-0" id="belumAbsen">0</h2>
-                <small>Perlu diingatkan</small>
+        <div class="card card-shadow hover-scale">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="stat-icon bg-warning bg-opacity-10 text-warning">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div>
+                    <h2 class="fw-bold mb-0" id="belumAbsen">0</h2>
+                    <small class="text-muted">Belum Absen</small>
+                </div>
             </div>
         </div>
     </div>
     <div class="col-md-3">
-        <div class="card text-white bg-danger">
-            <div class="card-body">
-                <h5 class="card-title">Tugas Perlu Dinilai</h5>
-                <h2 class="mb-0">0</h2>
-                <small>Menunggu penilaian</small>
+        <div class="card card-shadow hover-scale">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="stat-icon bg-danger bg-opacity-10 text-danger">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div>
+                    <h2 class="fw-bold mb-0">0</h2>
+                    <small class="text-muted">Tugas Perlu Dinilai</small>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Grafik Kehadiran & Status Sesi -->
-<div class="row mb-4">
+<!-- Grafik & Status -->
+<div class="row g-4 mb-4">
     <div class="col-md-8">
-        <div class="card">
-            <div class="card-header bg-success text-white">
-                <i class="fas fa-chart-bar me-2"></i> Grafik Kehadiran Per Minggu
+        <div class="card card-shadow">
+            <div class="card-header bg-white border-0 pt-4">
+                <h5 class="fw-bold">
+                    <i class="fas fa-chart-bar text-success me-2"></i>
+                    Grafik Kehadiran Per Minggu
+                </h5>
             </div>
             <div class="card-body text-center py-5">
-                <p class="text-muted">📊 Grafik kehadiran akan tampil di sini</p>
-                <small class="text-muted">(Belum ada data absensi)</small>
+                <div class="py-4">
+                    <i class="fas fa-chart-line text-muted" style="font-size: 60px;"></i>
+                    <p class="text-muted mt-3">Grafik kehadiran akan tampil di sini</p>
+                    <small class="text-muted">(Belum ada data absensi)</small>
+                </div>
             </div>
         </div>
     </div>
     <div class="col-md-4">
-        <div class="card">
-            <div class="card-header bg-info text-white">
-                <i class="fas fa-clock me-2"></i> Status Sesi
+        <div class="card card-shadow">
+            <div class="card-header bg-white border-0 pt-4">
+                <h5 class="fw-bold">
+                    <i class="fas fa-clock text-info me-2"></i>
+                    Status Sesi
+                </h5>
             </div>
             <div class="card-body text-center">
-                <div id="statusSesi">
-                    <span class="badge bg-warning text-dark fs-6">⏳ Memuat status...</span>
+                <div id="statusSesi" class="mb-3">
+                    <span class="badge bg-warning text-dark px-4 py-2 rounded-pill fs-6">
+                        <i class="fas fa-spinner fa-spin me-2"></i> Memuat...
+                    </span>
                 </div>
-                <div class="mt-3">
-                    <button class="btn btn-success" id="btnMulaiAbsen">
+                <div id="infoSesi" class="text-muted small mb-3">
+                    <i class="fas fa-info-circle me-1"></i> Menunggu sesi aktif
+                </div>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-success rounded-4 hover-scale" id="btnMulaiAbsen">
                         <i class="fas fa-play me-1"></i> Mulai Absen
                     </button>
-                    <button class="btn btn-danger" id="btnTutupAbsen" style="display:none;">
+                    <button class="btn btn-danger rounded-4 hover-scale" id="btnTutupAbsen" style="display:none;">
                         <i class="fas fa-stop me-1"></i> Tutup Absen
                     </button>
                 </div>
-                <div id="infoSesi" class="mt-2 text-muted small"></div>
             </div>
         </div>
     </div>
 </div>
 
 <!-- Daftar Siswa -->
-<div class="row">
-    <div class="col-12">
-        <div class="card">
-            <div class="card-header">
-                <i class="fas fa-users me-2"></i> Daftar Siswa AKITECH
-                <a href="{{ route('import.index') }}" class="btn btn-primary btn-sm float-end">
-                    <i class="fas fa-file-import me-1"></i> Import Siswa
-                </a>
-            </div>
-            <div class="card-body">
-                <div class="table-responsive">
-                    <table class="table table-bordered table-hover">
-                        <thead class="table-success">
-                            <tr>
-                                <th>No</th>
-                                <th>NISN</th>
-                                <th>Nama</th>
-                                <th>Kelas</th>
-                                <th>Status Absen</th>
-                                <th>Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody id="daftarSiswa">
-                            @php $siswaList = \App\Models\Siswa::all(); @endphp
-                            @if($siswaList->count() > 0)
-                                @foreach($siswaList as $index => $s)
-                                <tr>
-                                    <td>{{ $index + 1 }}</td>
-                                    <td>{{ $s->nisn }}</td>
-                                    <td>{{ $s->nama_lengkap }}</td>
-                                    <td>{{ $s->kelas }}</td>
-                                    <td id="status-{{ $s->id }}">
-                                        <span class="badge bg-secondary">Belum absen</span>
-                                    </td>
-                                    <td>
-                                        <button class="btn btn-sm btn-outline-success" disabled>
-                                            <i class="fas fa-check"></i>
-                                        </button>
-                                    </td>
-                                </tr>
-                                @endforeach
-                            @else
-                                <tr>
-                                    <td colspan="6" class="text-center text-muted">
-                                        <i class="fas fa-info-circle me-1"></i> 
-                                        Belum ada data siswa. Import data siswa terlebih dahulu!
-                                    </td>
-                                </tr>
-                            @endif
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+<div class="card card-shadow">
+    <div class="card-header bg-white border-0 pt-4 d-flex justify-content-between align-items-center">
+        <h5 class="fw-bold mb-0">
+            <i class="fas fa-users text-success me-2"></i>
+            Daftar Siswa AKITECH
+        </h5>
+        <span class="badge bg-primary rounded-pill px-3 py-2">
+            {{ \App\Models\Siswa::count() }} Siswa
+        </span>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>No</th>
+                        <th>NISN</th>
+                        <th>Nama</th>
+                        <th>Kelas</th>
+                        <th>Status Absen</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="daftarSiswa">
+                    @php $siswaList = \App\Models\Siswa::all(); @endphp
+                    @if($siswaList->count() > 0)
+                        @foreach($siswaList as $index => $s)
+                        <tr>
+                            <td>{{ $index + 1 }}</td>
+                            <td><span class="fw-semibold">{{ $s->nisn }}</span></td>
+                            <td>{{ $s->nama_lengkap }}</td>
+                            <td><span class="badge bg-secondary bg-opacity-10 text-secondary">{{ $s->kelas }}</span></td>
+                            <td id="status-{{ $s->id }}">
+                                <span class="badge bg-secondary bg-opacity-10 text-secondary">
+                                    <i class="fas fa-circle me-1" style="font-size: 6px;"></i> Belum absen
+                                </span>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-success rounded-4" disabled>
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        @endforeach
+                    @else
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">
+                                <i class="fas fa-info-circle me-2"></i>
+                                Belum ada data siswa. Import data siswa terlebih dahulu!
+                            </td>
+                        </tr>
+                    @endif
+                </tbody>
+            </table>
         </div>
     </div>
 </div>
 
 @push('scripts')
-<!-- SweetAlert2 -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
 <script>
 $(document).ready(function() {
     // ==========================================
-    // CEK STATUS SESI SETIAP 5 DETIK
+    // CEK STATUS SESI
     // ==========================================
     function cekStatusSesi() {
         $.ajax({
             url: '{{ route("api.status-sesi") }}',
             method: 'GET',
-            headers: {
-                'X-CSRF-TOKEN': '{{ csrf_token() }}'
-            },
             success: function(response) {
                 if (response.status === 'active') {
                     $('#statusSesi').html(`
-                        <span class="badge bg-success fs-6">
-                            <i class="fas fa-circle me-1"></i> Sesi Aktif
+                        <span class="badge bg-success text-white px-4 py-2 rounded-pill fs-6">
+                            <i class="fas fa-circle me-2" style="font-size: 10px;"></i> Sesi Aktif
                         </span>
-                        <br>
-                        <small>Pertemuan ke-${response.pertemuan.minggu_ke}</small>
+                        <small class="d-block mt-2 text-muted">Pertemuan ke-${response.pertemuan.minggu_ke}</small>
                     `);
                     $('#btnMulaiAbsen').hide();
                     $('#btnTutupAbsen').show();
                     $('#infoSesi').html(`
-                        <small>${response.sudah_absen} dari ${response.total_siswa} siswa sudah absen</small>
+                        <i class="fas fa-user-check text-success me-1"></i>
+                        ${response.sudah_absen} dari ${response.total_siswa} siswa sudah absen
                     `);
                     $('#hadirHariIni').text(response.sudah_absen);
                     $('#belumAbsen').text(response.belum_absen);
-                    
-                    // Update status siswa yang sudah absen
                     updateStatusSiswa();
-                    
                 } else {
                     $('#statusSesi').html(`
-                        <span class="badge bg-secondary fs-6">
-                            <i class="fas fa-circle me-1"></i> Tidak Aktif
+                        <span class="badge bg-secondary text-white px-4 py-2 rounded-pill fs-6">
+                            <i class="fas fa-circle me-2" style="font-size: 8px;"></i> Tidak Aktif
                         </span>
                     `);
                     $('#btnMulaiAbsen').show();
                     $('#btnTutupAbsen').hide();
-                    $('#infoSesi').html(`<small>Belum ada sesi aktif hari ini</small>`);
+                    $('#infoSesi').html(`<i class="fas fa-clock me-1"></i> Belum ada sesi aktif hari ini`);
                 }
             },
-            error: function(xhr) {
-                console.log('Error cekStatusSesi:', xhr);
+            error: function() {
                 $('#statusSesi').html(`
-                    <span class="badge bg-danger fs-6">
-                        <i class="fas fa-exclamation-circle me-1"></i> Error
+                    <span class="badge bg-danger text-white px-4 py-2 rounded-pill fs-6">
+                        <i class="fas fa-exclamation-circle me-2"></i> Error
                     </span>
                 `);
-                $('#btnMulaiAbsen').show();
-                $('#btnTutupAbsen').hide();
             }
         });
     }
 
     // ==========================================
-    // UPDATE STATUS SISWA YANG SUDAH ABSEN
+    // UPDATE STATUS SISWA
     // ==========================================
     function updateStatusSiswa() {
         $.ajax({
             url: '{{ route("api.siswa-absen") }}',
             method: 'GET',
-            headers: {
-                'X-CSRF-TOKEN': '{{ csrf_token() }}'
-            },
             success: function(data) {
                 if (data && data.length > 0) {
-                    // Reset semua status ke "Belum absen" dulu
                     $('td[id^="status-"]').html(`
-                        <span class="badge bg-secondary">Belum absen</span>
+                        <span class="badge bg-secondary bg-opacity-10 text-secondary">
+                            <i class="fas fa-circle me-1" style="font-size: 6px;"></i> Belum absen
+                        </span>
                     `);
-                    
-                    // Tandai yang sudah absen
                     data.forEach(function(siswaId) {
                         $('#status-' + siswaId).html(`
-                            <span class="badge bg-success">
+                            <span class="badge bg-success bg-opacity-10 text-success">
                                 <i class="fas fa-check-circle me-1"></i> Hadir
                             </span>
                         `);
                     });
                 }
-            },
-            error: function(xhr) {
-                console.log('Error updateStatusSiswa:', xhr);
             }
         });
     }
@@ -244,7 +282,7 @@ $(document).ready(function() {
     // ==========================================
     // MULAI ABSEN
     // ==========================================
-    $('#btnMulaiAbsen').on('click', function() {
+    $('#btnMulaiAbsen, #btnMulaiAbsenHeader').on('click', function() {
         const btn = $(this);
         btn.html('<i class="fas fa-spinner fa-spin me-1"></i> Memproses...').prop('disabled', true);
 
@@ -299,7 +337,7 @@ $(document).ready(function() {
                 Swal.fire({
                     icon: 'info',
                     title: '⏹️ Sesi Ditutup!',
-                    text: 'Siswa tidak bisa absen lagi untuk hari ini.',
+                    text: 'Siswa tidak bisa absen lagi.',
                     timer: 2000,
                     showConfirmButton: false
                 });
@@ -322,7 +360,7 @@ $(document).ready(function() {
     });
 
     // ==========================================
-    // JALANKAN FUNGSI
+    // JALANKAN
     // ==========================================
     cekStatusSesi();
     setInterval(cekStatusSesi, 5000);

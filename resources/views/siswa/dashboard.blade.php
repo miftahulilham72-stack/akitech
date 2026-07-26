@@ -3,81 +3,117 @@
 @section('title', 'Dashboard Siswa - AKITECH')
 
 @section('content')
-<div class="row">
-    <div class="col-12">
-        <h2>
+<!-- Header -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold text-dark">
             <i class="fas fa-user-graduate text-success me-2"></i>
             Dashboard Siswa
         </h2>
-        <p class="text-muted">Selamat datang, {{ Auth::guard('siswa')->user()->nama_lengkap }}!</p>
-        <hr>
+        <p class="text-muted">
+            Selamat datang kembali, <span class="fw-semibold text-dark">{{ Auth::guard('siswa')->user()->nama_lengkap }}</span>!
+        </p>
+    </div>
+    <div>
+        <span class="badge bg-success-soft text-success px-3 py-2 rounded-pill">
+            <i class="fas fa-circle me-1" style="font-size: 8px;"></i> Online
+        </span>
     </div>
 </div>
 
-<!-- TOMBOL ABSEN -->
+<!-- Tombol Absen -->
 <div class="row mb-4">
     <div class="col-12">
-        <a href="{{ route('absen.index') }}" class="btn btn-success btn-lg w-100 py-3">
-            <i class="fas fa-fingerprint fa-2x me-3"></i> 
-            <span class="fs-4">Absen Sekarang</span>
+        <a href="{{ route('absen.index') }}" class="btn btn-success w-100 py-3 rounded-4 shadow-sm hover-scale">
+            <i class="fas fa-fingerprint me-3" style="font-size: 24px;"></i>
+            <span class="fs-5 fw-bold">Absen Sekarang</span>
         </a>
     </div>
 </div>
 
-<!-- STATISTIK -->
+<!-- Tombol Tugas -->
 <div class="row mb-4">
-    <div class="col-md-4">
-        <div class="card text-white bg-primary">
-            <div class="card-body">
-                <h5 class="card-title">📚 Materi</h5>
-                <h2 class="mb-0">0</h2>
-                <small>Materi tersedia</small>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card text-white bg-warning">
-            <div class="card-body">
-                <h5 class="card-title">📝 Tugas</h5>
-                <h2 class="mb-0">0</h2>
-                <small>Belum dikumpulkan</small>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card text-white bg-success">
-            <div class="card-body">
-                <h5 class="card-title">🏆 Nilai Akhir</h5>
-                <h2 class="mb-0">-</h2>
-                <small>Belum ada nilai</small>
-            </div>
-        </div>
+    <div class="col-12">
+        <a href="{{ route('siswa.tugas') }}" class="btn btn-primary w-100 py-3 rounded-4 shadow-sm hover-scale">
+            <i class="fas fa-tasks me-3" style="font-size: 24px;"></i>
+            <span class="fs-5 fw-bold">Lihat Tugas</span>
+        </a>
     </div>
 </div>
 
-<!-- PROGRESS KEHADIRAN -->
-<div class="row">
-    <div class="col-md-8">
-        <div class="card">
-            <div class="card-header bg-success text-white">
-                <i class="fas fa-calendar-check me-2"></i> Progress Kehadiran
-            </div>
-            <div class="card-body text-center py-5">
-                <div class="display-1 text-muted">0%</div>
-                <p class="text-muted">Hadir 0 dari 0 pertemuan</p>
-                <div class="progress" style="height: 25px;">
-                    <div class="progress-bar bg-success" style="width: 0%">0%</div>
+<!-- Statistik -->
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card card-shadow hover-scale">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="stat-icon bg-primary bg-opacity-10 text-primary">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div>
+                    <h2 class="fw-bold mb-0">0</h2>
+                    <small class="text-muted">Materi Tersedia</small>
                 </div>
             </div>
         </div>
     </div>
     <div class="col-md-4">
-        <div class="card">
-            <div class="card-header bg-info text-white">
-                <i class="fas fa-bell me-2"></i> Pengumuman
+        <div class="card card-shadow hover-scale">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="stat-icon bg-warning bg-opacity-10 text-warning">
+                    <i class="fas fa-file-upload"></i>
+                </div>
+                <div>
+                    <h2 class="fw-bold mb-0">0</h2>
+                    <small class="text-muted">Belum Dikumpulkan</small>
+                </div>
             </div>
-            <div class="card-body">
-                <p class="text-muted text-center">Belum ada pengumuman</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-shadow hover-scale">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="stat-icon bg-success bg-opacity-10 text-success">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div>
+                    <h2 class="fw-bold mb-0">-</h2>
+                    <small class="text-muted">Nilai Akhir</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Progress Kehadiran & Pengumuman -->
+<div class="row g-4">
+    <div class="col-md-8">
+        <div class="card card-shadow">
+            <div class="card-header bg-white border-0 pt-4">
+                <h5 class="fw-bold">
+                    <i class="fas fa-calendar-check text-success me-2"></i>
+                    Progress Kehadiran
+                </h5>
+            </div>
+            <div class="card-body text-center py-5">
+                <div class="display-1 fw-bold text-muted">0%</div>
+                <p class="text-muted">Hadir 0 dari 0 pertemuan</p>
+                <div class="progress" style="height: 12px; border-radius: 10px;">
+                    <div class="progress-bar bg-success" style="width: 0%; border-radius: 10px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-shadow">
+            <div class="card-header bg-white border-0 pt-4">
+                <h5 class="fw-bold">
+                    <i class="fas fa-bell text-info me-2"></i>
+                    Pengumuman
+                </h5>
+            </div>
+            <div class="card-body text-center py-5">
+                <i class="fas fa-inbox text-muted" style="font-size: 40px;"></i>
+                <p class="text-muted mt-3">Belum ada pengumuman</p>
             </div>
         </div>
     </div>
